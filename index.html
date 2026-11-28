@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>harsh.kadu — Video Editor Showreel</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root{--blue:#0a1fd1;--bl2:#3b57ff;--ink:#07071a;--ice:#eef1fb}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--ink);font-family:Inter,system-ui,sans-serif;color:#fff}
+.d{font-family:Anton,Impact,'Arial Narrow',sans-serif;text-transform:uppercase;line-height:.92}
+.mono{font-size:clamp(9px,1.15vw,13px);letter-spacing:.16em;text-transform:uppercase}
+#stage{position:absolute;inset:0;overflow:hidden}
+.sc{position:absolute;inset:0;visibility:hidden;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 6vw}
+.c{display:inline-block;font-style:normal;will-change:transform}
+.abs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.msk{overflow:hidden;padding:.04em 0}
+.bl2{color:var(--bl2)}.blue{color:var(--blue)}
+.ol{color:transparent;-webkit-text-stroke:2px currentColor}
+#s1{background:var(--ink)}.glow{position:absolute;right:-10vmin;top:10vh;width:80vmin;height:80vmin;border-radius:50%;background:radial-gradient(circle,#0a1fd1 0,transparent 68%);filter:blur(20px)}
+.h1{font-size:min(17vw,26vh)}.h2{font-size:min(13.5vw,19vh)}
+#s2{background:var(--blue)}.nm{font-family:Anton,Impact;font-size:min(34vw,36vh);line-height:.85}
+.pair{display:flex;gap:7vw;flex-wrap:wrap;position:relative;align-items:flex-end}
+#s3{background:#fff;color:var(--ink)}.li{font-size:min(10.5vw,11.5vh);display:flex;gap:2vw;align-items:baseline;will-change:transform}.li small{font-family:Inter;font-size:clamp(10px,1.2vw,14px);opacity:.5;letter-spacing:.1em}
+#s4{background:var(--ink)}.t4{font-size:min(13.5vw,17vh)}
+#s5{background:var(--ice);color:var(--ink)}.t5{font-size:min(10vw,13vh);margin-bottom:3vh;position:relative}
+.rg{display:flex;gap:6vw;align-items:center;flex-wrap:wrap;position:relative}.rgi{position:relative;width:min(34vw,26vh);aspect-ratio:1}
+.rgi svg{width:100%;height:100%;transform:rotate(-90deg)}.rgi div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.5vh;max-width:70vw}.chip{padding:9px 16px;border:1.5px solid currentColor;border-radius:99px}
+#s6{background:var(--blue)}.t6{font-size:min(13vw,14vh)}.dv{font-family:'Noto Sans Devanagari',Inter,sans-serif;text-transform:none;font-size:.6em;margin-left:.3em;color:#9fb0ff}#s6 .chips{max-width:100%;gap:12px}#s6 .chip{font-size:clamp(14px,2.8vw,28px);padding:14px 26px;background:#fff;color:var(--blue);border-color:#fff;letter-spacing:.08em}
+#s7{background:var(--ink);perspective:1100px;padding:0}
+#wrap7{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:3vw;transform-style:preserve-3d}
+.rowf{display:flex;gap:3vw;width:max-content}
+.fc{position:relative;display:block;width:min(34vw,440px);min-width:230px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:linear-gradient(135deg,#0a1230,#1a2a5a 50%,#d1136b);flex:none;box-shadow:0 20px 60px #000}
+.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t7{position:absolute;left:0;right:0;text-align:center;top:50%;margin-top:-.45em;font-size:min(22vw,30vh);color:transparent;-webkit-text-stroke:2px #fff;mix-blend-mode:difference;pointer-events:none}
+#s8{background:var(--ink);align-items:center;text-align:center}.t8{font-size:min(17vw,24vh);white-space:nowrap;position:relative}
+.ct{font-size:clamp(14px,2.4vw,26px);margin-top:2vh;position:relative}.ct a{color:#fff;text-decoration:none}
+#hud{position:absolute;inset:0;pointer-events:none;z-index:50;mix-blend-mode:difference;padding:calc(2.2vh + env(safe-area-inset-top,0px)) 4vw calc(2.2vh + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:space-between}
+#hud>div{display:flex;justify-content:space-between;align-items:center;gap:12px}#hud a,#hud button{pointer-events:auto;color:#fff;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
+#bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0);mix-blend-mode:difference;z-index:51}
+@media (max-width:600px){.hm{display:none}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<filter id="warp" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="2" seed="7"/><feDisplacementMap id="disp" in="SourceGraphic" scale="0"/></filter>
+<filter id="liq" x="-20%" y="-30%" width="140%" height="160%"><feTurbulence id="turb2" type="fractalNoise" baseFrequency="0.005 0.02" numOctaves="2" seed="2"/><feDisplacementMap id="disp2" in="SourceGraphic" scale="0"/></filter></svg>
+<div id="stage">
+ <section class="sc" id="s1"><div class="glow"></div>
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="none" class="abs" fill="none" stroke="#3b57ff" stroke-width="1.5"><path class="dr" vector-effect="non-scaling-stroke" d="M0 120 C260 100 520 160 700 120 C900 80 980 200 1200 150"/><path class="dr" vector-effect="non-scaling-stroke" d="M0 700 C300 740 600 640 820 690 C1000 730 1100 650 1200 680"/></svg>
+  <div class="msk d h1 bl2" id="h1"><span class="sp">HELLO,</span></div>
+  <div class="msk d h2" id="h2"><span class="sp">I’M HARSH KADU.</span></div>
+  <div class="mono sub" style="margin-top:3vh;opacity:.85">Professional video editor</div>
+  <div class="mono sub" style="margin-top:1vh;opacity:.55">1 year editing · 6 months videography</div>
+ </section>
+ <section class="sc" id="s2">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" class="abs" fill="none" stroke="#fff" stroke-width=".25" opacity=".5"><g class="ring" style="transform-origin:75% 50%"><circle cx="75" cy="50" r="40" stroke-dasharray="3 2"/></g><g class="ring" style="transform-origin:75% 50%"><circle cx="75" cy="50" r="28" stroke-dasharray="14 4"/></g><g class="ring" style="transform-origin:75% 50%"><circle cx="75" cy="50" r="16"/></g></svg>
+  <div class="mono" style="position:relative;opacity:.7;margin-bottom:2vh">The experience</div>
+  <div class="pair"><div><div class="msk"><div class="nm" id="n1">00</div></div><div class="mono lb">Year · Video editing</div></div><div><div class="msk"><div class="nm" id="n2">00</div></div><div class="mono lb">Months · Videography</div></div></div>
+ </section>
+ <section class="sc" id="s3"><div class="mono" style="opacity:.5;margin-bottom:2vh">What I edit</div>
+  <div id="list"><div class="msk"><div class="li d"><small>01</small>Wedding films</div></div><div class="msk"><div class="li d"><small>02</small>Cinematic teasers</div></div><div class="msk"><div class="li d"><small>03</small>Highlights</div></div><div class="msk"><div class="li d"><small>04</small>Corporate events</div></div><div class="msk"><div class="li d"><small>05</small>Birthday celebrations</div></div><div class="msk"><div class="li d"><small>06</small>Anniversary films</div></div></div>
+ </section>
+ <section class="sc" id="s4">
+  <div class="d t4"><div class="msk"><div class="sp">I TURN SIMPLE</div></div><div class="msk"><div class="sp">MOMENTS INTO</div></div><div class="msk bl2"><div class="sp">MEANINGFUL</div></div><div class="msk" id="liq" style="filter:url(#liq)"><div class="sp ol">VISUAL STORIES.</div></div></div>
+  <div class="mono sub4" style="margin-top:3vh;opacity:.7">Through editing, music and creative storytelling</div>
+ </section>
+ <section class="sc" id="s5"><h2 class="d t5 blue sp">THE TOOLKIT</h2>
+  <div class="rg">
+   <div class="rgi"><svg viewBox="0 0 160 160" fill="none" stroke-width="8"><circle cx="80" cy="80" r="70" stroke="#d6dcf5"/><circle class="arc" data-p="85" cx="80" cy="80" r="70" stroke="#0a1fd1" stroke-linecap="round"/></svg><div><b class="d blue" style="font-size:min(8vw,6vh)"><span class="pc">0</span>%</b><span class="mono">Premiere Pro</span></div></div>
+   <div class="rgi"><svg viewBox="0 0 160 160" fill="none" stroke-width="8"><circle cx="80" cy="80" r="70" stroke="#d6dcf5"/><circle class="arc" data-p="70" cx="80" cy="80" r="70" stroke="#0a1fd1" stroke-linecap="round"/></svg><div><b class="d blue" style="font-size:min(8vw,6vh)"><span class="pc">0</span>%</b><span class="mono">After Effects</span></div></div>
+   <div><div class="mono" style="opacity:.6">Behind the camera</div><div class="chips"><span class="chip mono blue">Camera work</span><span class="chip mono blue">Framing</span><span class="chip mono blue">Always learning</span></div></div>
+  </div></section>
+ <section class="sc" id="s6">
+  <div class="mono" style="opacity:.7;margin-bottom:2vh">I speak</div>
+  <div class="d t6"><div class="msk"><div class="w6">Marathi <span class="dv">मराठी</span></div></div><div class="msk"><div class="w6">Hindi <span class="dv">हिन्दी</span></div></div><div class="msk"><div class="w6">English</div></div></div>
+  <div class="mono" style="opacity:.9;margin:4vh 0 1.2vh;font-size:clamp(12px,1.8vw,18px)">Off the timeline</div>
+  <div class="chips"><span class="chip mono">Cricket</span><span class="chip mono">Gaming</span><span class="chip mono">Travelling</span><span class="chip mono">Watching new content</span></div>
+ </section>
+ <section class="sc" id="s7"><div id="wrap7"><div class="rowf" id="r1"></div><div class="rowf" id="r2"></div></div><h2 class="d t7 sp">MY WORK</h2></section>
+ <section class="sc" id="s8">
+  <svg viewBox="0 0 100 100" class="abs" fill="none" stroke="#3b57ff" stroke-width=".5" preserveAspectRatio="xMidYMid slice"><circle class="bst" cx="50" cy="50" r="12"/><circle class="bst" cx="50" cy="50" r="12"/><circle class="bst" cx="50" cy="50" r="12"/></svg>
+  <div class="mono" style="position:relative;opacity:.7">Let’s make your story</div>
+  <h2 class="d t8 sp">HARSH.KADU</h2>
+  <div class="ct d"><a href="tel:8999292670">8999292670</a></div><div class="ct d" style="margin-top:1vh"><a href="mailto:Harshkadu2005@gmail.com">Harshkadu2005@gmail.com</a></div>
+ </section>
+</div>
+<div id="hud"><div><a class="d" style="font-size:clamp(18px,2.4vw,28px)" href="#">HARSH.KADU</a><span class="mono" id="cnt">01 / 08</span></div>
+<div><span class="mono hm"><a href="tel:8999292670">8999292670</a> · <a href="mailto:Harshkadu2005@gmail.com">Harshkadu2005@gmail.com</a></span><span><button class="mono" id="snd">● Tap for sound</button> <button class="mono" id="pz">Pause</button></span></div></div>
+<div id="bar"></div>
+<script>
+(function(){
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage'),disp=$('#disp'),disp2=$('#disp2'),turb2=$('#turb2'),rnd=gsap.utils.random;
+const NAMES=['Hello','Experience','What I edit','Story','Toolkit','Beyond the edit','My work','Contact'];
+const V=[['3f5buKNoPBw','https://youtu.be/3f5buKNoPBw?si=jTWRvu79ZeizOvks'],['OxfRr2xsw6M','https://youtube.com/shorts/OxfRr2xsw6M?si=s_1TLNMjCp7hX6rq'],['xZ4eWqFYvyM','https://youtu.be/xZ4eWqFYvyM?si=BM_g_huLmLmflbRK'],['Nxb_uSNmkeA','https://youtu.be/Nxb_uSNmkeA?si=kRyU5M2TwZng8qWt'],['dfiPeN9JBBE','https://youtube.com/shorts/dfiPeN9JBBE?feature=share']];
+// ---- sound (Web Audio, starts on first tap)
+let AC=null,NB=null,muted=false;
+const ok=()=>AC&&!muted&&AC.state==='running';
+const sfx={
+ whoosh(d=1.4,v=.22){if(!ok())return;const t=AC.currentTime,s=AC.createBufferSource();s.buffer=NB;const f=AC.createBiquadFilter();f.type='bandpass';f.Q.value=1.1;f.frequency.setValueAtTime(220,t);f.frequency.exponentialRampToValueAtTime(3000,t+d*.65);f.frequency.exponentialRampToValueAtTime(380,t+d);const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.45);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t);s.stop(t+d)},
+ hit(v=.5){if(!ok())return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(38,t+.6);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.8);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.85)},
+ chime(fr=660,v=.1){if(!ok())return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=fr;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.4);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+1.5)}
+};
+const snd=$('#snd'),initA=()=>{if(RM)return;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;NB=b}catch(e){return}}AC.resume();snd.textContent='● Sound on'};
+['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,initA,{once:true,passive:true}));
+snd.addEventListener('click',()=>{if(!AC)return initA();muted=!muted;snd.textContent=muted?'○ Sound off':'● Sound on'});
+if(RM)snd.style.display='none';
+// ---- build
+[$('#r1'),$('#r2')].forEach((r,k)=>{for(let i=0;i<8;i++){const v=V[(i+k*2)%5],a=document.createElement('a');a.className='fc';a.href=v[1];a.target='_blank';a.rel='noopener';const im=document.createElement('img');im.alt='';im.src='https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg';im.onerror=()=>im.remove();a.appendChild(im);r.appendChild(a)}});
+$$('.sp').forEach(el=>{const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const i=document.createElement('i');i.className='c';i.innerHTML=ch===' '?'&nbsp;':ch;f.appendChild(i)});n.replaceChild(f,c)}else if(!(c.classList&&c.classList.contains('c')))walk(c)});walk(el)});
+$$('.dr').forEach(p=>{const L=p.getTotalLength();gsap.set(p,{strokeDasharray:L,strokeDashoffset:L})});
+$$('.arc').forEach(c=>{const L=2*Math.PI*70;gsap.set(c,{strokeDasharray:L,strokeDashoffset:L})});
+$$('.bst').forEach(p=>gsap.set(p,{scale:0,transformOrigin:'50% 50%'}));
+let Z=1;
+const pulse=(tl,t,a,d)=>{if(RM)return tl;return tl.call(()=>{stage.style.filter='url(#warp)'},null,t).fromTo(disp,{attr:{scale:0}},{attr:{scale:a},duration:d,ease:'power2.in'},t).to(disp,{attr:{scale:0},duration:d*1.4,ease:'power2.out'},t+d).call(()=>{stage.style.filter='none'},null,t+d*2.6)};
+const FROM=['inset(100% 0 0 0)','circle(0% at 50% 50%)','inset(0 0 0 100%)','inset(0 100% 0 0)','inset(50% 0 50% 0)','inset(0 0 100% 0)','circle(0% at 100% 50%)','inset(0 50% 0 50%)'];
+const TO=n=>/circle/.test(FROM[n-1])?FROM[n-1].replace('0%','150%'):'inset(0% 0% 0% 0%)';
+const enter=n=>{const el='#s'+n,tl=gsap.timeline(),hide=()=>$$('.sc').forEach(s=>{if('#'+s.id!==el)gsap.set(s,{visibility:'hidden'})});
+ tl.call(()=>{gsap.set(el,{visibility:'visible',zIndex:++Z});$('#cnt').textContent='0'+n+' / 08 · '+NAMES[n-1];sfx.whoosh()},null,0);
+ if(RM)tl.fromTo(el,{opacity:0},{opacity:1,duration:1},0).call(hide,null,1.1);
+ else{tl.fromTo(el,{clipPath:FROM[n-1]},{clipPath:TO(n),duration:1.5,ease:'power3.inOut'},0);pulse(tl,.1,55,.5).call(hide,null,1.6)}
+ return tl};
+const rise={yPercent:115,rotationX:-70,transformPerspective:700,transformOrigin:'50% 100%',ease:'power4.out'};
+const S={};
+S[1]=()=>{const tl=gsap.timeline();
+ tl.from('#s1 .glow',{scale:.2,opacity:0,duration:2.6,ease:'power2.out'},0).to('#s1 .dr',{strokeDashoffset:0,duration:3.2,ease:'power2.inOut',stagger:.4},0)
+ .from('#h1 .c',{...rise,duration:1.4,stagger:.07},.5).call(()=>sfx.hit(.4),null,.6)
+ .from('#h2 .c',{...rise,duration:1.3,stagger:.045},1.6).call(()=>sfx.chime(660),null,1.9)
+ .from('#s1 .sub',{y:24,opacity:0,duration:1.3,stagger:.35,ease:'power3.out'},3.1).call(()=>sfx.chime(880,.07),null,3.2)
+ .to('#s1 .glow',{scale:1.3,x:'-6vw',duration:6,ease:'sine.inOut'},1.5);return tl};
+S[2]=()=>{const tl=gsap.timeline(),o={a:0};
+ tl.from('#s2 .ring',{scale:.1,rotation:-160,opacity:0,duration:2.2,ease:'expo.out',stagger:.2},0)
+ .from('#s2 .nm',{yPercent:105,duration:1.4,ease:'power4.out',stagger:.5},.4).from('#s2 .lb',{y:20,opacity:0,duration:1.1,stagger:.5},1)
+ .to(o,{a:1,duration:2.4,ease:'power2.inOut',onUpdate:()=>{$('#n1').textContent='0'+Math.round(o.a);$('#n2').textContent='0'+Math.round(o.a*6)}},.7)
+ .call(()=>sfx.hit(),null,3.1).to('#s2 .ring',{rotation:'+=100',duration:6,ease:'none',stagger:.3},1.2);
+ pulse(tl,3.1,40,.35);return tl};
+S[3]=()=>{const tl=gsap.timeline(),L=$$('#s3 .li');
+ tl.from(L,{yPercent:115,duration:1.1,ease:'power4.out',stagger:.14},0);
+ L.forEach((l,i)=>{const t=1.9+i*.8;tl.call(()=>sfx.chime(440*Math.pow(1.122,i*2),.09),null,t).to(L,{opacity:.18,x:0,color:'#07071a',duration:.5},t).to(l,{opacity:1,x:'4vw',color:'#0a1fd1',duration:.7,ease:'power3.out'},t)});
+ tl.to(L,{opacity:1,x:0,color:'#07071a',duration:.8},6.7);return tl};
+S[4]=()=>{const tl=gsap.timeline();
+ tl.from('#s4 .c',{...rise,duration:1.5,stagger:.04},0).call(()=>sfx.hit(.35),null,.1)
+ .fromTo(disp2,{attr:{scale:150}},{attr:{scale:0},duration:2.8,ease:'power3.out'},2.6).call(()=>sfx.whoosh(1.8,.15),null,2.6)
+ .to(turb2,{attr:{baseFrequency:'0.012 0.05'},duration:7,ease:'sine.inOut'},0)
+ .from('#s4 .sub4',{y:20,opacity:0,duration:1.4},3.8)
+ .to(disp2,{attr:{scale:40},duration:1,yoyo:true,repeat:1,ease:'sine.inOut'},5.4)
+ .to('#s4 .t4',{scale:1.04,duration:8,ease:'sine.inOut'},0);return tl};
+S[5]=()=>{const tl=gsap.timeline();
+ tl.from('#s5 .c',{...rise,duration:1.2,stagger:.05},0).from('#s5 .rgi',{scale:.3,opacity:0,rotation:-60,duration:1.5,ease:'back.out(1.4)',stagger:.25},.5);
+ $$('#s5 .arc').forEach((a,i)=>{const p=+a.dataset.p,L=2*Math.PI*70,o={v:0},c=a.closest('.rgi').querySelector('.pc');
+  tl.to(a,{strokeDashoffset:L*(1-p/100),duration:2.2,ease:'power3.out'},1.2+i*.4).to(o,{v:p,duration:2.2,ease:'power3.out',onUpdate:()=>c.textContent=Math.round(o.v)},1.2+i*.4).call(()=>sfx.chime(i?587:784,.1),null,1.4+i*.4)});
+ tl.from('#s5 .chip',{scale:0,opacity:0,duration:.7,ease:'back.out(2)',stagger:.15},2.4).to('#s5 .chip',{y:-6,duration:.9,yoyo:true,repeat:3,stagger:.1,ease:'sine.inOut'},3.4);return tl};
+S[6]=()=>{const tl=gsap.timeline();
+ tl.from('#s6 .w6',{yPercent:115,skewY:8,duration:1.4,ease:'power4.out',stagger:.25},0).call(()=>sfx.hit(.35),null,.2)
+ .from('#s6 .mono',{opacity:0,y:20,duration:1,stagger:.3},.6).from('#s6 .chip',{scale:0,opacity:0,duration:.7,ease:'back.out(2)',stagger:.15},1.6).to('#s6 .chip',{y:-8,scale:1.06,duration:.8,yoyo:true,repeat:3,stagger:.12,ease:'sine.inOut'},3)
+ .to('#s6 .w6',{x:(i)=>i%2?'-3vw':'3vw',duration:3,ease:'sine.inOut',yoyo:true,repeat:1},2.4);return tl};
+S[7]=()=>{const tl=gsap.timeline();
+ gsap.set('#wrap7',{rotationY:-28,rotationX:14,rotationZ:-10});
+ tl.from('#wrap7',{scale:2.6,rotationZ:35,opacity:0,duration:2,ease:'expo.out'},0).fromTo('#r1',{x:'5vw'},{x:'-42vw',duration:8,ease:'none'},0).fromTo('#r2',{x:'-48vw'},{x:'0vw',duration:8,ease:'none'},0)
+ .from('#s7 .c',{...rise,duration:1.2,stagger:.06},.6).call(()=>sfx.hit(),null,.7)
+ .to('#wrap7',{rotationY:-8,rotationX:4,rotationZ:-3,duration:3.2,ease:'sine.inOut',yoyo:true,repeat:1},1.5);
+ pulse(tl,3.2,35,.3);return tl};
+S[8]=()=>{const tl=gsap.timeline();
+ tl.to('.bst',{scale:9,opacity:0,duration:2.2,ease:'expo.out',stagger:.25},0).call(()=>sfx.hit(.55),null,.2)
+ .from('#s8 .c',{yPercent:130,rotationZ:()=>rnd(-30,30),duration:1.8,ease:'elastic.out(1,.5)',stagger:.06},.3)
+ .from('#s8 .mono,#s8 .ct',{y:40,opacity:0,duration:1.1,stagger:.2},1.4).call(()=>sfx.chime(880,.1),null,1.6)
+ .to('#s8 .c',{yPercent:-8,duration:.9,stagger:{each:.07,yoyo:true,repeat:1},ease:'sine.inOut'},3.4)
+ .to('#s8 .t8',{scale:1.04,duration:4,ease:'sine.inOut'},2.4);return tl};
+const M=gsap.timeline({repeat:-1,onUpdate:()=>{$('#bar').style.transform='scaleX('+M.progress()+')'}});
+[1,2,3,4,5,6,7,8].forEach((n,i)=>{M.add(enter(n),i?'>-1':0);
+ if(RM){const c=S[n]();c.progress(1);M.add(gsap.timeline().to({},{duration:5}),'<+.5')}else M.add(S[n](),'<+.6')});
+$('#pz').addEventListener('click',e=>{M.paused(!M.paused());e.target.textContent=M.paused()?'Play':'Pause'});
+let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w)location.reload()});
+})();
+</script>
+</body></html>
